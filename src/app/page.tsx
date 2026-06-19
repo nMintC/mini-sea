@@ -1,101 +1,120 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Zap } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { NFTGrid } from "@/components/nft/NFTGrid";
+import { StatCard } from "@/components/nft/StatCard";
+import { MOCK_NFTS, MOCK_STATS } from "@/lib/mock-data";
 
-export default function Home() {
+export default function HomePage() {
+  const featuredNFTs = MOCK_NFTS.filter((n) => n.isListed).slice(0, 8);
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
+    <div className="flex flex-col">
+      {/* ── Hero ──────────────────────────────────────────────────────────── */}
+      <section className="relative isolate overflow-hidden px-4 pb-20 pt-24 sm:px-6 lg:px-8">
+        {/* Background blobs */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[600px] w-[900px] rounded-full
+                     bg-gradient-radial from-blue-600/20 via-transparent to-transparent blur-3xl"
         />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+        <div
+          aria-hidden
+          className="pointer-events-none absolute top-20 right-0 h-[400px] w-[400px] rounded-full
+                     bg-gradient-radial from-cyan-500/10 via-transparent to-transparent blur-3xl"
+        />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+        <div className="relative mx-auto max-w-3xl text-center">
+          {/* Tag */}
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-400 mb-6">
+            <Zap className="h-3 w-3" />
+            Phase 1 — UI Foundation · Sepolia &amp; Base Sepolia
+          </span>
+
+          <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl">
+            Discover &amp; Collect{" "}
+            <span className="gradient-text">Extraordinary</span> NFTs
+          </h1>
+
+          <p className="mt-6 text-lg text-slate-400 sm:text-xl max-w-xl mx-auto leading-relaxed">
+            MiniSea is a community-owned NFT marketplace. Browse rare digital art,
+            gaming assets, and virtual worlds — all in one place.
+          </p>
+
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Button
+              asChild
+              size="lg"
+              className="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-8 shadow-lg shadow-blue-500/25 w-full sm:w-auto"
+            >
+              <Link href="/marketplace">
+                Explore Marketplace
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="border-white/10 bg-white/5 hover:bg-white/10 text-white w-full sm:w-auto"
+            >
+              <Link href="/create">Create NFT</Link>
+            </Button>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
+      </section>
+
+      {/* ── Stats ─────────────────────────────────────────────────────────── */}
+      <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 -mt-4">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {MOCK_STATS.map((stat) => (
+            <StatCard key={stat.id} stat={stat} />
+          ))}
+        </div>
+      </section>
+
+      {/* ── Featured NFTs ──────────────────────────────────────────────────── */}
+      <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 mt-16">
+        <div className="flex items-end justify-between mb-6">
+          <div>
+            <h2 className="text-2xl font-bold text-white">Featured NFTs</h2>
+            <p className="text-slate-400 text-sm mt-1">
+              Handpicked from top collections
+            </p>
+          </div>
+          <Link
+            href="/marketplace"
+            className="text-sm text-blue-400 hover:text-blue-300 font-medium flex items-center gap-1"
+          >
+            View all <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+
+        <NFTGrid nfts={featuredNFTs} />
+      </section>
+
+      {/* ── CTA Banner ────────────────────────────────────────────────────── */}
+      <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 mt-20 mb-8">
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-600/30 via-navy-800 to-cyan-600/20 border border-white/10 p-8 sm:p-12 text-center">
+          <div
             aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-blue-500/5 via-transparent to-cyan-500/5"
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">
+            Ready to create your first NFT?
+          </h2>
+          <p className="text-slate-400 mb-6 max-w-md mx-auto">
+            Minting will be available in Phase 3 — but you can design your NFT right now.
+          </p>
+          <Button
+            asChild
+            className="bg-white text-navy-950 hover:bg-slate-100 font-semibold px-8"
+          >
+            <Link href="/create">Start Creating</Link>
+          </Button>
+        </div>
+      </section>
     </div>
   );
 }
