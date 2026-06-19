@@ -2,26 +2,89 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+/* ─── MiniSea Design Tokens ───────────────────────────────────────────────── */
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background:           #050d1a;
+    --foreground:           #e2e8f0;
+    --card:                 #0a1628;
+    --card-foreground:      #e2e8f0;
+    --popover:              #0a1628;
+    --popover-foreground:   #e2e8f0;
+    --primary:              #3b82f6;
+    --primary-foreground:   #ffffff;
+    --secondary:            #162d56;
+    --secondary-foreground: #94a3b8;
+    --muted:                #0f2040;
+    --muted-foreground:     #64748b;
+    --accent:               #22d3ee;
+    --accent-foreground:    #050d1a;
+    --destructive:          #ef4444;
+    --destructive-foreground: #ffffff;
+    --border:               rgba(59, 130, 246, 0.15);
+    --input:                rgba(59, 130, 246, 0.12);
+    --ring:                 #3b82f6;
+    --radius:               0.75rem;
   }
+
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    @apply antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #050d1a;
+    color: #e2e8f0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100dvh;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #0a1628; }
+  ::-webkit-scrollbar-thumb {
+    background: #162d56;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #2563eb; }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
+/* ─── Utility classes ─────────────────────────────────────────────────────── */
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .gradient-text {
+    @apply bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-300 bg-clip-text text-transparent;
   }
+
+  .glass-card {
+    background: rgba(10, 22, 40, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    border-radius: 0.75rem;
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.25);
+  }
+
+  .nav-link {
+    @apply text-slate-400 hover:text-white transition-colors duration-150 font-medium text-sm;
+  }
+
+  .nav-link-active {
+    @apply text-white;
+  }
+}
+
+/* ─── RainbowKit overrides ────────────────────────────────────────────────── */
+[data-rk] {
+  --rk-colors-accentColor: #3b82f6 !important;
+  --rk-colors-accentColorForeground: #ffffff !important;
+  --rk-colors-connectButtonBackground: #162d56 !important;
+  --rk-colors-connectButtonInnerBackground: #162d56 !important;
+  --rk-colors-modalBackground: #0a1628 !important;
+  --rk-radii-connectButton: 0.625rem !important;
 }
